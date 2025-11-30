@@ -1,0 +1,37 @@
+{
+  "dataDir": "./data",
+  "ports": [
+    {
+      "localAddress": {
+        "host": "*",
+        "port": 36462
+      },
+      "protocols": [
+        "http"
+      ]
+    }
+  ],
+  "tls": null,
+  "trustedProxyAddresses": null,
+  "clientAddressSources": null,
+  "numWorkers": null,
+  "maxNumConnections": null,
+  "requestTimeoutMillis": null,
+  "idleTimeoutMillis": null,
+  "maxFrameLength": null,
+  "numRepositoryWorkers": 16,
+  "maxRemovedRepositoryAgeMillis": null,
+  "repositoryCacheSpec": "maximumWeight=134217728,expireAfterAccess=5m",
+  "gracefulShutdownTimeout": {
+    "quietPeriodMillis": 1000,
+    "timeoutMillis": 10000
+  },
+  "webAppEnabled": true,
+  "webAppTitle": null,
+  "replication": {
+    "method": "NONE"
+  },
+  "accessLogFormat": "common",
+  "authentication": null,
+  "cors": null
+}

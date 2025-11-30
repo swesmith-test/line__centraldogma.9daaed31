@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%date{yyyy-MM-dd HH:mm:ss.SSS} [%-5level]\(%logger{1}\) [%thread] %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <appender name="EEA" class="com.linecorp.centraldogma.testing.internal.ExpectedExceptionAppender">
+    <appender-ref ref="CONSOLE"/>
+  </appender>
+
+  <logger name="com.linecorp" level="DEBUG" />
+  <logger name="io.netty" level="INFO" />
+  <logger name="org.testcontainers" level="DEBUG" />
+  <!-- Disable the 'Invalid config event received' log messages. -->
+  <logger name="org.apache.curator.framework.imps.EnsembleTracker" level="OFF" />
+
+  <root level="WARN">
+    <appender-ref ref="EEA" />
+  </root>
+</configuration>

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!DOCTYPE suppressions PUBLIC
+  "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+  "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+
+<suppressions>
+  <!-- Suppress Javadoc-related checks in non-public code. -->
+  <suppress checks="MissingJavadocPackage|MissingJavadocType|MissingJavadocMethod" files="[\\/](examples|internal|it|jmh|test|javaTest)[\\/]" />
+  <suppress checks="JavadocPackage" files="[\\/](examples|it|jmh|test|javaTest)[\\/]" />
+  <!-- Suppress all checks in generated sources. -->
+  <suppress checks=".*" files="[\\/]gen-src[\\/]" />
+  <!-- Suppress UncommentedMain for the server entry point -->
+  <suppress checks="UncommentedMain" files="[\\/]Main\.java$" />
+  <!-- Suppress all checks in generated sources -->
+  <suppress checks=".*" files="[\\/]gen-src[\\/]" />
+  <!-- Enable 'NonNullByDefaultAnnotation' for package-info.java only. -->
+  <suppress id="NonNullByDefaultAnnotation" files="(?&lt;![\\/]package-info\.java)$" />
+  <!-- Enable 'NoCopyrightHeader' for examples only. -->
+  <suppress id="NoCopyrightHeader" files="^((?![\\/]examples[\\/]).)*$" />
+  <suppress id="CopyrightHeader" files="[\\/]examples[\\/]" />
+</suppressions>

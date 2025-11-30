@@ -1,0 +1,7 @@
+dependencies {
+    api project(':client:java')
+    // Armeria
+    api libs.armeria
+
+    testImplementation libs.armeria.junit5
+}

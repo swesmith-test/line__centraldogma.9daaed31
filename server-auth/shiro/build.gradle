@@ -1,0 +1,11 @@
+dependencies {
+    api project(':server')
+
+    // Caffeine
+    implementation libs.caffeine
+
+    // Shiro
+    implementation libs.shiro.core
+
+    implementation libs.logback15
+}

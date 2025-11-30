@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <!-- Up to 1GB per file, 7 days and 8GB total by default -->
+  <variable name="LOG_MAX_FILE_SIZE" value="${LOG_MAX_FILE_SIZE:-1GB}" />
+  <variable name="LOG_MAX_HISTORY" value="${LOG_MAX_HISTORY:-7}" />
+  <variable name="LOG_TOTAL_SIZE_CAP" value="${LOG_TOTAL_SIZE_CAP:-8GB}" />
+  <variable name="ACCESS_LOG_MAX_FILE_SIZE" value="${ACCESS_LOG_MAX_FILE_SIZE:-1GB}" />
+  <variable name="ACCESS_LOG_MAX_HISTORY" value="${ACCESS_LOG_MAX_HISTORY:-7}" />
+  <variable name="ACCESS_LOG_TOTAL_SIZE_CAP" value="${ACCESS_LOG_TOTAL_SIZE_CAP:-8GB}" />
+
+  <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>${APP_LOG_DIR:-.}/${APP_NAME:-logback}.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>${APP_LOG_DIR:-.}/${APP_NAME:-logback}.%d{yyyy-MM-dd}.log</fileNamePattern>
+      <maxFileSize>${LOG_MAX_FILE_SIZE}</maxFileSize>
+      <maxHistory>${LOG_MAX_HISTORY}</maxHistory>
+      <totalSizeCap>${LOG_TOTAL_SIZE_CAP}</totalSizeCap>
+    </rollingPolicy>
+    <encoder>
+      <pattern>%date{yyyy-MM-dd HH:mm:ss.SSS} [%-5level]\(%logger{1}\) [%thread] %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <appender name="ACCESS" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>${APP_LOG_DIR:-.}/access.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+      <fileNamePattern>${APP_LOG_DIR:-.}/access.%d{yyyy-MM-dd}-%i.log</fileNamePattern>
+      <maxFileSize>${ACCESS_LOG_MAX_FILE_SIZE}</maxFileSize>
+      <maxHistory>${ACCESS_LOG_MAX_HISTORY}</maxHistory>
+      <totalSizeCap>${ACCESS_LOG_TOTAL_SIZE_CAP}</totalSizeCap>
+    </rollingPolicy>
+    <encoder>
+      <pattern>%msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <logger name="com.github.benmanes.caffeine.cache" level="ERROR" />
+  <logger name="com.linecorp" level="INFO" />
+  <logger name="com.linecorp.centraldogma" level="DEBUG" />
+  <logger name="com.linecorp.armeria.logging.access" level="INFO" additivity="false">
+    <appender-ref ref="ACCESS"/>
+  </logger>
+  <logger name="io.netty" level="INFO" />
+  <!-- Disable the 'Invalid config event received' log messages. -->
+  <logger name="org.apache.curator.framework.imps.EnsembleTracker" level="OFF" />
+
+  <root level="WARN">
+    <appender-ref ref="FILE" />
+  </root>
+</configuration>

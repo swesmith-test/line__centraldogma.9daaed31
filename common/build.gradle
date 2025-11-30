@@ -1,0 +1,29 @@
+dependencies {
+    // DiffUtils
+    implementation libs.diffutils
+
+    // Jackson
+    implementation libs.jackson.annotations
+    implementation libs.jackson.core
+    implementation libs.jackson.databind
+    implementation libs.jackson.datatype.jsr310
+
+    // Guava
+    implementation libs.guava
+
+    // JSON-path
+    implementation libs.json.path
+}
+
+if (tasks.findByName('trimShadedJar')) {
+    tasks.trimShadedJar.configure {
+        keep "class !com.linecorp.centraldogma.internal.shaded.**,com.linecorp.centraldogma.** { *; }"
+        // Do not optimize the dependencies that access some fields via sun.misc.Unsafe or reflection only.
+        keep "class com.linecorp.centraldogma.internal.shaded.caffeine.** { *; }"
+        // Prevent ProGuard from removing all enum values from Option because otherwise it becomes a non-enum class.
+        keep "class com.linecorp.centraldogma.internal.shaded.jsonpath.Option { *; }"
+
+        // Reduces the verbosity of ProGuardTask when running in parallel.
+        dontnote
+    }
+}

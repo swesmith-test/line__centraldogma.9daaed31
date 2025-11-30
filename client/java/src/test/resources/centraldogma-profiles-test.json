@@ -1,0 +1,73 @@
+[
+  {
+    "name": "foo",
+    "hosts": [
+      {
+        "host": "foo.test.com",
+        "protocol": "http",
+        "port": 36462
+      },
+      {
+        "host": "foo.test.com",
+        "protocol": "https",
+        "port": 443
+      }
+    ]
+  },
+  {
+    "name": "bar",
+    "hosts": []
+  },
+  {
+    "name": "qux",
+    "hosts": [
+      {
+        "host": "qux1.test.com",
+        "protocol": "http",
+        "port": 36462
+      },
+      {
+        "host": "qux2.test.com",
+        "protocol": "http",
+        "port": 36462
+      }
+    ]
+  },
+  {
+    "name": "high_priority_wins",
+    "priority": 100,
+    "hosts": [
+      {
+        "host": "low-priority.com",
+        "protocol": "http",
+        "port": 36462
+      }
+    ]
+  },
+  {
+    "name": "low_priority_loses",
+    "priority": 200,
+    "hosts": [
+      {
+        "host": "high-priority.com",
+        "protocol": "http",
+        "port": 36462
+      }
+    ]
+  },
+  {
+    "name": "ip_hosts",
+    "hosts": [
+      {
+        "host": "192.168.0.1",
+        "protocol": "http",
+        "port": 8081
+      },
+      {
+        "host": "192.168.0.2",
+        "protocol": "http",
+        "port": 8082
+      }
+    ]
+  }
+]
